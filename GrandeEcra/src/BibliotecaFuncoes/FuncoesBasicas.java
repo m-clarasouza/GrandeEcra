@@ -5,19 +5,18 @@ import java.util.Scanner;
 
 public class FuncoesBasicas {
 
-    private static int contarColunas(String caminho) throws FileNotFoundException {
-        // carregar e ler o ficheiro
+
+    public static int contarColunasFicheiro(String caminho, String separador) throws FileNotFoundException {
+
         File ficheiro = new File(caminho);
         Scanner sc = new Scanner(ficheiro);
 
-        if (sc.hasNextLine()) { // se o ficheiro tiver linhas
-            String primeiraLinha = sc.nextLine(); // a primeira linha vai ser lida
-            String[] colunas = primeiraLinha.split(";"); // vamos "cortar" essa linha pelo delimitador das colunas, neste caso é o ponto e vírgula
-            return colunas.length; // o comprimento do array é o número de colunas
-        } else { // se o ficheiro tiver vazio devolve 0 (0 linhas)
-            return 0;
-        }
+        String cabecalho = sc.nextLine();
+        String[] cabecalhoSeparado = cabecalho.split(separador);
+
+        return cabecalhoSeparado.length;
     }
+
 
     private static int contarLinhas(String caminho) throws FileNotFoundException {
         // carregar e ler o ficheiro
@@ -61,42 +60,98 @@ public class FuncoesBasicas {
         return null;
     }
 
-    public static String[][] ficheiroMatriz(String caminho) throws FileNotFoundException {
+    public static String[][] ficheiroMatriz(String caminho, String separador) throws FileNotFoundException {
+//vitor
+        int numeroLinhasFicheiro = contarLinhasFicheiro(caminho);
+        int numeroColunasFicheiro = contarColunasFicheiro(caminho, separador);
+
+        String[][] matrizMusicas = new String[numeroLinhasFicheiro - 1][numeroColunasFicheiro];
+
+        // System.out.println("Linhas: "+matrizMusicas.length);
+        // System.out.println("Colunas: "+matrizMusicas[0].length);
+
         File ficheiro = new File(caminho);
+        Scanner sc = new Scanner(ficheiro);
 
-        Scanner contar = new Scanner(ficheiro);
-        int linhas = 0;
-        int colunasMax = 0;
+        // Avançar cabeçalho
+        sc.nextLine();
 
-        while (contar.hasNextLine()) {
-            String linha = contar.nextLine().trim();
-            if (!linha.isEmpty()) {
-                linhas++;
-                String[] partes = linha.split(";");
-                if (partes.length > colunasMax) {
-                    colunasMax = partes.length;
-                }
+        int linhaPreencher = 0;
+
+        while (sc.hasNextLine()) {
+            String linhaAtual = sc.nextLine();
+            String[] linhaSeparada = linhaAtual.split(separador);
+
+            for (int i = 0; i < linhaSeparada.length; i++) {
+                matrizMusicas[linhaPreencher][i] = linhaSeparada[i];
             }
+
+            linhaPreencher++;
         }
-        contar.close();
 
-        String[][] dados = new String[linhas][colunasMax];
-        Scanner ler = new Scanner(ficheiro);
-        int i = 0;
-
-        while (ler.hasNextLine()) {
-            String linha = ler.nextLine().trim();
-            if (!linha.isEmpty()) {
-                String[] partes = linha.split(";");
-                for (int j = 0; j < partes.length; j++) {
-                    dados[i][j] = partes[j].trim();
-                }
-                i++;
-            }
-        }
-        ler.close();
-
-        return dados;
+        return matrizMusicas;
     }
 
-}
+    public static int contarLinhasFicheiro(String caminho) throws FileNotFoundException {
+    //VITOR
+        File ficheiro = new File(caminho);
+        Scanner sc = new Scanner(ficheiro);
+
+        int numeroLinhas = 0;
+
+        while (sc.hasNextLine()) {
+            numeroLinhas++;
+            sc.nextLine();
+        }
+
+        return numeroLinhas;
+    }
+
+        public static String[][] ficheiroMatrizCabecalho(String caminho) throws FileNotFoundException {
+            // 1. PRIMEIRA PASSAGEM: contar quantas linhas e colunas o ficheiro tem
+            File ficheiro = new File(caminho);
+            Scanner leitorLinhas = new Scanner(ficheiro);
+
+            int numLinhas = 0;
+            int numColunas = 0;
+
+            while (leitorLinhas.hasNextLine()) {
+                String linha = leitorLinhas.nextLine();
+
+                // Se a linha não estiver vazia, contamos a linha
+                if (!linha.trim().isEmpty()) {
+                    numLinhas++;
+                    // Contamos as colunas dividindo pelo separador ;
+                    String[] colunas = linha.split(";");
+                    numColunas = colunas.length;
+                }
+            }
+            leitorLinhas.close();
+
+            // Criamos a matriz com o tamanho exato descoberto no ficheiro
+            String[][] matriz = new String[numLinhas][numColunas];
+
+            // 2. SEGUNDA PASSAGEM: ler o ficheiro de novo e preencher a matriz
+            Scanner leitorDados = new Scanner(ficheiro);
+            int i = 0;
+
+            while (leitorDados.hasNextLine()) {
+                String linha = leitorDados.nextLine();
+
+                if (!linha.trim().isEmpty()) {
+                    // .split(";") parte a linha do CSV num array de posições
+                    String[] colunas = linha.split(";");
+
+                    for (int j = 0; j < colunas.length; j++) {
+                        matriz[i][j] = colunas[j];
+                    }
+                    i++; // Passa para a próxima linha da matriz
+                }
+            }
+            leitorDados.close();
+
+            // Devolve a matriz pronta a ser usada
+            return matriz;
+        }
+    }
+

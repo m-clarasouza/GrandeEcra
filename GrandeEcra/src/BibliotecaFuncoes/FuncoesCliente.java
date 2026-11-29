@@ -5,8 +5,7 @@ import java.io.FileNotFoundException;
 import java.nio.file.Files;
 import java.util.Scanner;
 
-import static BibliotecaFuncoes.FuncoesBasicas.criarMatriz;
-import static BibliotecaFuncoes.FuncoesBasicas.ficheiroMatriz;
+import static BibliotecaFuncoes.FuncoesBasicas.*;
 
 public class FuncoesCliente {
 
@@ -43,7 +42,7 @@ public class FuncoesCliente {
     }
 
     public static void pesquisarFilmes() throws FileNotFoundException {
-            String[][] matriz = ficheiroMatriz("GrandeEcra/Files/GrandeEcra_Filmes.csv");
+            String[][] matriz = ficheiroMatriz("GrandeEcra/Files/GrandeEcra_Filmes.csv", ";");
             Scanner sc = new Scanner(System.in);
 
             System.out.println("Digite o género que quer pesquisar:");
@@ -80,8 +79,73 @@ public class FuncoesCliente {
         }
 
 
-    public static void mapaSala() {
+    public static void mapaSala() throws FileNotFoundException {
+        Scanner sc = new Scanner(System.in);
+        int opcao = sc.nextInt();
+        String nomeSala = "";
+        String caminho = "";
 
+        System.out.println("ESCOLHA QUAL MAPA DESEJA VISUALIZAR");
+        System.out.println("1. Sala Mar");
+        System.out.println("2. Sala Sol");
+        System.out.println("3. Sala Terra");
+        System.out.println("Qual sala deseja escolher? ");
+
+        if (opcao == 1) {
+            nomeSala = "Sala Mar";
+            caminho = "GrandeEcra/Files/Sala_Mar.csv";
+        } else if (opcao == 2) {
+            nomeSala = "Sala Sol";
+            caminho = "GrandeEcra/Files/Sala_Sol.csv";
+        } else if (opcao == 3) {
+            nomeSala = "Sala Terra";
+            caminho = "GrandeEcra/Files/Sala_Terra.csv";
+        } else {
+            System.out.println("Sala inválida.");
+            return;
+        }
+
+        String[][] matriz = ficheiroMatrizCabecalho(caminho);
+        String[] letras = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"};
+
+        int ocupados = 0, livres = 0, totalLugares = 0;
+
+        for (int i = 0; i < matriz.length; i++) {
+            if (matriz[i] == null) {
+                continue;
+            }
+            for (int j = 0; j < matriz[i].length; j++) {
+                String valor = matriz[i][j].trim();
+                if (valor.equals("0")) {
+                    livres++;
+                    totalLugares++;
+                } else if (valor.equals("1")) {
+                    ocupados++;
+                    totalLugares++;
+                }
+            }
+        }
+
+        //cabeçalho mapa
+        System.out.println("\n  " + nomeSala);
+        System.out.println("      Ecrã");
+
+        if (matriz.length > 0 && matriz[0] != null) {
+            System.out.println(" ");
+            for (int j = 0; j < matriz[0].length; j++) {
+                System.out.println((j + 1) + " ");
+            }
+            System.out.println();
+        }
+
+        for (int i = 0; i < matriz.length; i++) {
+            if (matriz[i] == null) {
+                continue;
+            }
+        }
+
+
+        
     }
 
     public static void reservarBilhetes() {
