@@ -3,6 +3,7 @@ package BibliotecaFuncoes;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
+import static BibliotecaFuncoes.FuncoesBasicas.pesquisarFilmes;
 import static BibliotecaFuncoes.FuncoesCliente.*;
 
 public class MenuCliente {
@@ -40,9 +41,8 @@ public class MenuCliente {
                     break;
 
                 case 3:
-                    System.out.println("Pesquisar filmes");
+                    System.out.println(" Pesquisar Filmes");
                     pesquisarFilmes();
-                    ficheirosMatriz();
                     break;
 
                 case 4:
@@ -75,9 +75,6 @@ public class MenuCliente {
 
         }while (opcaoCliente!=0);
 
-    }
-
-    private static void ficheirosMatriz() {
     }
 
 }
