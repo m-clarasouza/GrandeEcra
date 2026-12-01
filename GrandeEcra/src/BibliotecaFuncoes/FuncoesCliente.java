@@ -2,6 +2,7 @@ package BibliotecaFuncoes;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.lang.classfile.attribute.SourceDebugExtensionAttribute;
 import java.util.Scanner;
 
 import static BibliotecaFuncoes.FuncoesBasicas.*;
@@ -27,7 +28,6 @@ public class FuncoesCliente {
         System.out.println("Contacto: " + contacto);
         System.out.println("Email: " + email);
     }
-
     public static void consultarCartaz() throws FileNotFoundException {
         File consultarCartaz = new File("GrandeEcra/Files/GrandeEcra_Cartaz.txt");
         Scanner sc = new Scanner(consultarCartaz);
@@ -39,15 +39,11 @@ public class FuncoesCliente {
             System.out.println(linha);
         }
     }
-
     public static void apresentarFilme(String titulo, String realizador, String ano, String duracao, String idadeMinima, String classificacao) {
 
         System.out.println("- " + titulo + " | " + realizador + " | " + ano +
                 " | " + duracao + " min | " + idadeMinima + "+ | " + classificacao);
     }
-
-
-
     public static void mapaSala() throws FileNotFoundException {
         Scanner sc = new Scanner(System.in);
 
@@ -141,7 +137,42 @@ public class FuncoesCliente {
         System.out.println("Taxa de ocupação: " + taxaOcupado + "%");
     }
 
-    public static void reservarBilhetes() {
+    public static void reservarBilhetes() throws FileNotFoundException{
+    Scanner sc = new Scanner(System.in);
+
+    String nomeSala= "";
+    String caminho = "";
+
+        System.out.println("\nRESERVAR BILHETES");
+        System.out.println("1. Sala Mar");
+        System.out.println("2. Sala Sol");
+        System.out.println("3. Sala Terra");
+        System.out.println("Escolha a sala: ");
+        int opcao = sc.nextInt();
+
+        switch (opcao){
+            case 1:
+                nomeSala = "Mar";
+                caminho = "GrandeEcra/Files/Sala_Mar.csv";
+                break;
+            case 2:
+                nomeSala = "Sol";
+                caminho = "GrandeEcra/Files/Sala_Sol.csv";
+                break;
+            case 3:
+                nomeSala = "Terra";
+                caminho = "GrandeEcra/Files/Sala_Terra.csv";
+                break;
+            default:
+                System.out.println("Sala inválida.");
+                break;
+        }
+            boolean salaValida=true;
+
+        if (salaValida){
+            String[][]matriz = ficheiroMatriz(caminho, ";");
+            String[] letras = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"};
+        }
 
     }
 

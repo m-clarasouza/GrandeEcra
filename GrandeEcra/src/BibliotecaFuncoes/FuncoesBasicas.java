@@ -19,25 +19,6 @@ public class FuncoesBasicas {
         return cabecalhoSeparado.length;
     }
 
-
-    private static int contarLinhas(String caminho) throws FileNotFoundException {
-        // carregar e ler o ficheiro
-        File ficheiro = new File(caminho);
-        Scanner sc = new Scanner(ficheiro);
-
-        // começamos a contagem a 0
-        int contagemLinhas = 0;
-
-        // enquanto houver linhas no ficheiro, ele conta uma linha
-        while (sc.hasNextLine()) {
-            sc.nextLine();
-            contagemLinhas++;
-        }
-
-        // o resultado é o número total das linhas
-        return contagemLinhas;
-    }
-
     public static String[][] criarMatriz(String caminhoFicheiro, String separador) throws FileNotFoundException {
         File ficheiro = new File(caminhoFicheiro);
         int totalLinhas = 0;
@@ -175,6 +156,35 @@ public class FuncoesBasicas {
         }
     }
 
+    public static int obterIndiceFila(String letra) {
+        String[] letras = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"};
+
+        for (int i = 0; i < letras.length; i++) {
+            if (letras[i].equalsIgnoreCase(letra)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public static void guardarMatrizSala(String caminho, String[][] matriz) throws FileNotFoundException {
+        PrintWriter pw = new PrintWriter(new File(caminho));
+
+        for (int i = 0; i < matriz.length; i++) {
+            if (matriz[i] != null) {
+                for (int j = 0; j < matriz[i].length; j++) {
+                    pw.print(matriz[i][j]);
+                    if (j < matriz[i].length - 1) {
+                        pw.print(";");
+                    }
+                }
+                pw.println();
+            }
+        }
+
+        pw.close();
+    }
 }
+
 
 
