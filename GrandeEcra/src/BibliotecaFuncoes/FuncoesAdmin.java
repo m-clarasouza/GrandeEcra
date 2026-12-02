@@ -59,7 +59,7 @@ public class FuncoesAdmin {
         System.out.println("8. Login");
         System.out.println("9. Copyright");
         System.out.println("0. Voltar");
-        System.out.print("\nSelecione o número da opção: ");
+        System.out.print("\nIntroduza o número da opção que deseja: ");
 
         int subMenu = lerInteiro(sc);
         String caminho = "";

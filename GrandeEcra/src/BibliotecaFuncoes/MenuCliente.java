@@ -50,7 +50,7 @@ public class MenuCliente {
                     break;
 
                 case 6:
-                    System.out.println("*** ADICIONE AS SEGUINTES INFORMAÇÕES *** ");
+                    System.out.println("\n*** ADICIONE AS SEGUINTES INFORMAÇÕES *** ");
                     recomendarFilmes();
                     break;
 

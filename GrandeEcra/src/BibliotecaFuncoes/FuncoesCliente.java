@@ -66,7 +66,7 @@ public class FuncoesCliente {
         System.out.println("1. Sala Mar");
         System.out.println("2. Sala Sol");
         System.out.println("3. Sala Terra");
-        System.out.print("Digite o número da sala: ");
+        System.out.print("\nDigite o número da sala: ");
         int opcao = lerInteiro(sc);
 
         String nomeSala = "";
@@ -414,13 +414,35 @@ public class FuncoesCliente {
     }
 
     public static void quiz() throws FileNotFoundException{
+        Scanner sc = new Scanner(System.in);
+        String caminho = "GrandeEcra/Files/GrandeEcra_Quiz.csv";
+        File file = new File(caminho);
+
         System.out.println("\n*** QUIZ CINEMATOGRÁFICO ***");
-        System.out.println("Está funcionalidade encontra-se em construção.");
-        System.out.println("Em breve poderá jogar nas modalidades:");
         System.out.println("1 - Curta-Metragem (5 questões)");
         System.out.println("2 - Longa-Metragem (10 questões)");
         System.out.println("3 - Saga Completa (20 questões)");
+        System.out.print("\nEscolha o número da modalidade: ");
 
+        int modalidade = lerInteiro(sc);
+
+        switch (modalidade) {
+            case 1:
+                System.out.println("\nModalidade selecionada: Curta-Metragem (5 questões).");
+                System.out.println("Esta funcionalidade encontra-se em construção.");
+                break;
+            case 2:
+                System.out.println("\nModalidade selecionada: Longa-Metragem (10 questões).");
+                System.out.println("Esta funcionalidade encontra-se em construção.");
+                break;
+            case 3:
+                System.out.println("\nModalidade selecionada: Saga Completa (20 questões).");
+                System.out.println("Esta funcionalidade encontra-se em construção.");
+                break;
+            default:
+                System.out.println("Modalidade inválida.");
+                break;
+        }
         enter();
     }
 }

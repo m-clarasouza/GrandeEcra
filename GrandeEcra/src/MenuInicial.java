@@ -43,8 +43,7 @@ public class MenuInicial {
                     break;
 
                 default:
-                    System.out.println("\nOpção Inválida: " + opcaoInicial + "\n");
-                    input.nextLine();
+                    System.out.println("\nOpção Inválida.");
                     enter();
                     break;
 

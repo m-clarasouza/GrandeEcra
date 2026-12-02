@@ -91,7 +91,7 @@ public class FuncoesBasicas {
         String[][] matriz = ficheiroMatriz("GrandeEcra/Files/GrandeEcra_Filmes.csv", ";");
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("Digite o género que quer pesquisar:");
+        System.out.print("\nDigite o género que quer pesquisar:");
         String generoProcurado = sc.nextLine();
 
         boolean encontrado = false;
