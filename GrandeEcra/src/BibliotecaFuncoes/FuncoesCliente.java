@@ -9,21 +9,20 @@ import static BibliotecaFuncoes.FuncoesBasicas.*;
 public class FuncoesCliente {
 
     /**
-     * Faz um novo registro de um cliente
+     * Novo registro de um cliente.
      */
     public static void novoRegistro() {
-        Scanner input = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
-        System.out.println("NOVO REGISTRO - GRANDE ECRÃ");
+        System.out.println("\nNOVO REGISTRO - GRANDE ECRÃ");
         System.out.print(">Nome: ");
-        String nome = input.nextLine();
+        String nome = sc.nextLine();
 
         System.out.print(">Contacto: ");
-        int contacto = lerInteiro(input);
-        input.nextLine(); //limpeza
+        String contacto = sc.nextLine();
 
         System.out.print(">Email: ");
-        String email = input.nextLine();
+        String email = sc.nextLine();
 
         System.out.println("\nCliente inserido com sucesso! ;)");
         System.out.println("Nome: " + nome);
@@ -34,22 +33,22 @@ public class FuncoesCliente {
     }
 
     /**
-     * Lê e imprime o cartaz
+     * Imprime o cartaz.
      *
-     * @throws FileNotFoundException
+     * @throws FileNotFoundException Caso o ficheiro não seja encontrado.
      */
     public static void consultarCartaz() throws FileNotFoundException {
         String caminho = ("GrandeEcra/Files/GrandeEcra_Cartaz.txt");
-        System.out.println("========FILMES EM CARTAZ=========");
+        System.out.println("\n****** FILMES EM CARTAZ ******");
         imprimirFicheiro(caminho);
 
         enter();
     }
 
     /**
-     * Detalhes principais de um filme
+     * Detalhes de um filme.
      *
-     * @param titulo        titulo filme
+     * @param titulo        título filme
      * @param realizador    nome do realizador
      * @param ano           lançamento
      * @param duracao       em minutos
@@ -57,8 +56,7 @@ public class FuncoesCliente {
      * @param classificacao indicada
      */
     public static void apresentarFilme(String titulo, String realizador, String ano, String duracao, String idadeMinima, String classificacao) {
-        System.out.println("- " + titulo + " | " + realizador + " | " + ano +
-                " | " + duracao + " min | " + idadeMinima + "+ | " + classificacao);
+        System.out.println("- " + titulo + " | " + realizador + " | " + ano + " | " + duracao + " min | " + idadeMinima + "+ | " + classificacao);
     }
 
     public static void mapaSala() throws FileNotFoundException {
@@ -68,7 +66,7 @@ public class FuncoesCliente {
         System.out.println("1. Sala Mar");
         System.out.println("2. Sala Sol");
         System.out.println("3. Sala Terra");
-        System.out.print("Qual sala deseja escolher? ");
+        System.out.print("Digite o número da sala: ");
         int opcao = lerInteiro(sc);
 
         String nomeSala = "";
@@ -77,15 +75,15 @@ public class FuncoesCliente {
 
         switch (opcao) {
             case 1:
-                nomeSala = "Sala Mar";
+                nomeSala = "SALA MAR";
                 caminho = "GrandeEcra/Files/Sala_Mar.csv";
                 break;
             case 2:
-                nomeSala = "Sala Sol";
+                nomeSala = "SALA SOL";
                 caminho = "GrandeEcra/Files/Sala_Sol.csv";
                 break;
             case 3:
-                nomeSala = "Sala Terra";
+                nomeSala = "SALA TERRA";
                 caminho = "GrandeEcra/Files/Sala_Terra.csv";
                 break;
             default:
@@ -97,10 +95,11 @@ public class FuncoesCliente {
         if (salaValida) {
             String[][] matriz = ficheiroMatriz(caminho, ";");
 
-            int ocupados = 0;
             int livres = 0;
+            int ocupados = 0;
             int totalLugares = 0;
 
+            //contar lugares
             for (int i = 0; i < matriz.length; i++) {
                 if (matriz[i] == null) {
                     continue;
@@ -117,7 +116,7 @@ public class FuncoesCliente {
                 }
             }
 
-            imprimirMapaSala(nomeSala, matriz);
+            imprimirMapaSala(nomeSala, matriz);//visualizar sala
 
             double taxaOcupado = 0.0;
             if (totalLugares > 0) {
@@ -125,14 +124,17 @@ public class FuncoesCliente {
             }
 
             System.out.println("\nO - Disponível | X - Ocupado");
-            System.out.println("Lotação: " + totalLugares + " | Disponiveis: " + livres + " | Ocupados: " + ocupados);
+            System.out.println("Lotação: " + totalLugares + " | Disponíveis: " + livres + " | Ocupados: " + ocupados);
             System.out.println("Taxa de ocupação: " + taxaOcupado + "%");
         }
 
-        sc.nextLine();
         enter();
     }
 
+    /**
+     * Reserva de um ou vários lugares em uma sala.
+     * @throws FileNotFoundException Caso o ficheiro não seja encontrado.
+     */
     public static void reservarBilhetes() throws FileNotFoundException {
         Scanner sc = new Scanner(System.in);
 
@@ -140,13 +142,14 @@ public class FuncoesCliente {
         System.out.println("1. Sala Mar");
         System.out.println("2. Sala Sol");
         System.out.println("3. Sala Terra");
-        System.out.print("Escolha a sala: ");
-        int opcao = lerInteiro(sc);
+        System.out.print("Digite o número da sala: ");
+        int opcao = FuncoesBasicas.lerInteiro(sc);
 
         String nomeSala = "";
         String caminho = "";
         boolean salaValida = true;
 
+        // Define o nome e o caminho do ficheiro CSV conforme a sala escolhida
         switch (opcao) {
             case 1:
                 nomeSala = "Mar";
@@ -161,24 +164,22 @@ public class FuncoesCliente {
                 caminho = "GrandeEcra/Files/Sala_Terra.csv";
                 break;
             default:
-                System.out.println("Sala invalida.");
+                System.out.println("Sala inválida.");
                 salaValida = false;
                 break;
         }
 
         if (salaValida) {
-            String[][] matriz = ficheiroMatriz(caminho, ";");
+            String[][] matriz = FuncoesBasicas.ficheiroMatriz(caminho, ";");
             String[] letras = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"};
+
             int livres = 0;
 
-            System.out.println("\nSala: " + nomeSala);
-            System.out.println("ECRA");
-            System.out.println("================");
-
+            // lugares livres na matriz da sala
             for (int i = 0; i < matriz.length; i++) {
                 if (matriz[i] != null) {
                     for (int j = 0; j < matriz[i].length; j++) {
-                        if (!matriz[i][j].equals("1")) {
+                        if (!matriz[i][j].trim().equals("1")) {
                             livres++;
                         }
                     }
@@ -188,48 +189,57 @@ public class FuncoesCliente {
             imprimirMapaSala(nomeSala, matriz);
 
             if (livres == 0) {
-                System.out.println("A sala esta cheia. A regressar ao menu.");
+                System.out.println("A sala está cheia. A regressar ao menu...");
             } else {
-                int qtd = 0;
-                while (qtd <= 0 || qtd > livres) {
+                int quantidade = 0;
+
+
+                while (quantidade <= 0 || quantidade > livres) {
                     System.out.print("Quantidade de bilhetes: ");
-                    qtd = lerInteiro(sc);
-                    if (qtd <= 0 || qtd > livres) {
-                        System.out.println("Quantidade invalida. Lugares disponiveis: " + livres);
+                    quantidade = FuncoesBasicas.lerInteiro(sc);
+                    if (quantidade <= 0 || quantidade > livres) {
+                        System.out.println("Quantidade inválida. Lugares disponíveis: " + livres);
                     }
                 }
 
-                String[] reservados = new String[qtd];
+                String[] reservados = new String[quantidade];
                 int guardados = 0;
 
-                for (int b = 0; b < qtd; b++) {
+                // repete para cada bilhete
+                for (int b = 0; b < quantidade; b++) {
                     boolean valido = false;
 
-                    while (valido == false) {
+                    // Repete a seleção deste bilhete até o utilizador escolher um lugar válido e livre
+                    while (valido==false) {
                         System.out.println("\nO - Disponível | X - Ocupado");
                         System.out.print("Fila (letra): ");
-                        String filaLetra = sc.next();
-                        System.out.print("Lugar (numero): ");
+                        String filaLetra = sc.next().trim();
+
+                        System.out.print("Lugar (número): ");
                         int numeroLugar = lerInteiro(sc);
 
                         int f = indiceFila(filaLetra);
                         int n = numeroLugar - 1;
 
+                        // se tudo existe no limite da matriz
                         if (f < 0 || f >= matriz.length || matriz[f] == null || n < 0 || n >= matriz[f].length) {
-                            System.out.println("Lugar indisponivel. Escolha outro lugar.");
+                            System.out.println("Lugar inválido ou fora da sala. Escolha outro lugar.");
                         } else {
                             String codigoLugar = letras[f] + numeroLugar;
                             boolean jaEscolhido = false;
 
+                            // verifica se o lugar foi escolhido na reserva
                             for (int r = 0; r < guardados; r++) {
                                 if (reservados[r].equalsIgnoreCase(codigoLugar)) {
                                     jaEscolhido = true;
                                 }
                             }
 
-                            if (matriz[f][n].equals("1") || jaEscolhido) {
-                                System.out.println("Lugar indisponivel. Escolha outro lugar.");
+                            // Verifica se já está ocupado no CSV ("1") ou já foi escolhido agora
+                            if (matriz[f][n].trim().equals("1") || jaEscolhido) {
+                                System.out.println("Lugar indisponível. Escolha outro lugar.");
                             } else {
+                                // Marca o lugar como ocupado ("1") na matriz
                                 matriz[f][n] = "1";
                                 reservados[guardados] = codigoLugar;
                                 guardados++;
@@ -240,10 +250,9 @@ public class FuncoesCliente {
                     }
                 }
 
-                // atualiza ficheiro
-                guardarMatrizSala(caminho, matriz);
+                FuncoesBasicas.guardarMatrizSala(caminho, matriz); //matriz atualizada
 
-                System.out.println("\n***** RESERVA CONCLUIDA *****");
+                System.out.println("\n***** RESERVA CONCLUÍDA *****");
                 System.out.print("Sala " + nomeSala + " | Lugares: ");
                 for (int a = 0; a < reservados.length; a++) {
                     System.out.print(reservados[a]);
@@ -251,17 +260,16 @@ public class FuncoesCliente {
                         System.out.print(", ");
                     }
                 }
-                System.out.println(" | Total: " + qtd);
+                System.out.println(" | Total: " + quantidade);
             }
         }
-        sc.nextLine();
         enter();
     }
 
     /**
-     * Filmes elegíveis segundo idade, critérios e apresenta os 3 com maior pontuação
+     * Filmes selecionados por idade, critérios e apresenta os 3 com maior pontuação.
      *
-     * @throws FileNotFoundException
+     * @throws FileNotFoundException Caso o ficheiro não seja encontrado.
      */
     public static void recomendarFilmes() throws FileNotFoundException {
         Scanner sc = new Scanner(System.in);
@@ -269,32 +277,35 @@ public class FuncoesCliente {
         File file = new File(caminho);
         Scanner leitor = new Scanner(file);
 
-        // Pede os dados de preferência do cliente
+        // pede os dados
         System.out.print("Idade do cliente: ");
         int idadeCliente = lerInteiro(sc);
-        sc.nextLine();
-        System.out.print("Genero preferido: ");
+
+        System.out.print("Género preferido: ");
         String generoPreferido = sc.nextLine();
-        System.out.print("Tempo disponivel (minutos): ");
+
+        System.out.print("Tempo disponível (minutos): ");
         int tempoDisponivel = lerInteiro(sc);
-        System.out.print("Ano minimo de lancamento: ");
+
+        System.out.print("Ano mínimo de lancamento: ");
         int anoMinimo = lerInteiro(sc);
 
         int totalLinhas = contarLinhasFicheiro(caminho);
 
         if (totalLinhas <= 1) {
-            System.out.println("Nao existem filmes disponiveis para recomendacao.");
+            System.out.println("Nao existem filmes disponíveis.");
         } else {
-            // Guarda apenas os filmes elegíveis (no máximo o número de linhas do ficheiro)
+            // armazena apenas os filmes elegíveis
             String[] titulos = new String[totalLinhas];
             String[] generos = new String[totalLinhas];
             int[] duracoes = new int[totalLinhas];
             double[] classificacoes = new double[totalLinhas];
             int[] pontos = new int[totalLinhas];
-            int qtdElegiveis = 0;
+            int quantElegiveis = 0;
 
-            // Salta o cabeçalho
-            leitor.nextLine();
+            if (leitor.hasNextLine()) {
+                leitor.nextLine();
+            }
 
             while (leitor.hasNextLine()) {
                 String linhaAtual = leitor.nextLine();
@@ -303,12 +314,13 @@ public class FuncoesCliente {
                 if (elementos.length >= 8) {
                     String titulo = elementos[1];
                     String genero = elementos[2];
+
                     int ano = Integer.parseInt(elementos[4]);
                     int duracao = Integer.parseInt(elementos[5]);
                     int idadeMinima = Integer.parseInt(elementos[6]);
                     double classificacao = Double.parseDouble(elementos[7]);
 
-                    // Exclui se a idade do cliente for inferior à idade mínima do filme
+                    // se a idade do cliente for inferior à idade mínima do filme, excluido
                     if (idadeCliente >= idadeMinima) {
                         int pontuacaoFilme = 0;
 
@@ -328,22 +340,22 @@ public class FuncoesCliente {
                             pontuacaoFilme += 10;
                         }
 
-                        titulos[qtdElegiveis] = titulo;
-                        generos[qtdElegiveis] = genero;
-                        duracoes[qtdElegiveis] = duracao;
-                        classificacoes[qtdElegiveis] = classificacao;
-                        pontos[qtdElegiveis] = pontuacaoFilme;
-                        qtdElegiveis++;
+                        titulos[quantElegiveis] = titulo;
+                        generos[quantElegiveis] = genero;
+                        duracoes[quantElegiveis] = duracao;
+                        classificacoes[quantElegiveis] = classificacao;
+                        pontos[quantElegiveis] = pontuacaoFilme;
+                        quantElegiveis++;
                     }
                 }
             }
 
-            if (qtdElegiveis == 0) {
-                System.out.println("Nao existem filmes elegiveis para os criterios indicados.");
+            if (quantElegiveis == 0) {
+                System.out.println("Não existem filmes elegíveis para os critérios indicados.");
             } else {
-                // Ordena os filmes elegíveis: 1.º pontos, 2.º classificação, 3.º título (A-Z)
-                for (int i = 0; i < qtdElegiveis - 1; i++) {
-                    for (int j = i + 1; j < qtdElegiveis; j++) {
+                // ordem dos filmes elegíveis
+                for (int i = 0; i < quantElegiveis - 1; i++) {
+                    for (int j = i + 1; j < quantElegiveis; j++) {
                         boolean trocar = false;
 
                         if (pontos[j] > pontos[i]) {
@@ -383,26 +395,32 @@ public class FuncoesCliente {
                 }
 
                 int limite = 3;
-                if (qtdElegiveis < 3) {
-                    limite = qtdElegiveis;
+                if (quantElegiveis < 3) {
+                    limite = quantElegiveis;
                 }
 
-                System.out.println("\n--- TOP RECOMENDACOES ---");
+                System.out.println("\n*** TOP RECOMENDAÇÕES ***");
                 for (int i = 0; i < limite; i++) {
                     System.out.println((i + 1) + ". " + titulos[i]
-                            + " | Genero: " + generos[i]
-                            + " | Duracao: " + duracoes[i] + " min"
-                            + " | Classificacao: " + classificacoes[i]
+                            + " | Género: " + generos[i]
+                            + " | Duração: " + duracoes[i] + " min"
+                            + " | Classificação: " + classificacoes[i]
                             + " | Pontos: " + pontos[i]);
                 }
             }
         }
         leitor.close();
-        sc.nextLine();
         enter();
     }
 
-    public static void quiz() {
+    public static void quiz() throws FileNotFoundException{
+        System.out.println("\n*** QUIZ CINEMATOGRÁFICO ***");
+        System.out.println("Está funcionalidade encontra-se em construção.");
+        System.out.println("Em breve poderá jogar nas modalidades:");
+        System.out.println("1 - Curta-Metragem (5 questões)");
+        System.out.println("2 - Longa-Metragem (10 questões)");
+        System.out.println("3 - Saga Completa (20 questões)");
 
+        enter();
     }
 }

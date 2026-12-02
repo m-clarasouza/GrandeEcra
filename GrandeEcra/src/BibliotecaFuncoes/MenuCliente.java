@@ -16,14 +16,14 @@ public class MenuCliente {
             System.out.println("\n-=========== MENU CLIENTE ===========");
             System.out.println("Seja bem-vindo!!!\nPara continuar, selecione uma das opções a seguir:");
             System.out.println("\n1. Novo registro");
-            System.out.println("2. Consultar cartaz cinematografico");
+            System.out.println("2. Consultar cartaz cinematográfico");
             System.out.println("3. Pesquisar filmes");
             System.out.println("4. Visualizar mapa de uma sala");
             System.out.println("5. Reservar bilhetes");
             System.out.println("6. Recomendar filmes");
-            System.out.println("7. Quiz cinematografico");
-            System.out.println("\n0. Voltar");
-            System.out.println("\nOpção: ");
+            System.out.println("7. Quiz cinematográfico");
+            System.out.println("0. Voltar");
+            System.out.print("\nIntroduza o número da opção que deseja: ");
             opcaoCliente=lerInteiro(input);
 
 
@@ -50,6 +50,7 @@ public class MenuCliente {
                     break;
 
                 case 6:
+                    System.out.println("*** ADICIONE AS SEGUINTES INFORMAÇÕES *** ");
                     recomendarFilmes();
                     break;
 

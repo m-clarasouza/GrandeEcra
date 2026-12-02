@@ -1,12 +1,12 @@
-+============================================================================+
-|                            G R A N D E E C R A                             |
-+----------------------------------------------------------------------------+
-|                                                                            |
-|                             DESENVOLVIDO POR:                              |
-|                               Clara Souza                                |
-|                                                                            |
-|                     Software Developer - CESAE Digital                     |
-|                       Programacao Estruturada - Java                       |
-|                                                                            |
-|                         Obrigado pela sua visita!                          |
-+============================================================================+
+╭────────────────────────────────────────────────────────╮
+                    ✦ GRANDE ECRÃ ✦
+├────────────────────────────────────────────────────────┤
+│                                                        │
+│                    Desenvolvido por:                   │
+│                      Clara Souza                       │
+│                                                        │
+│             Software Developer · CESAE Digital         │
+│              Programação Estruturada · Java            │
+│                                                        │
+                ♡ Obrigado pela sua visita! ♡
+╰────────────────────────────────────────────────────────╯

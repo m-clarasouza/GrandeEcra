@@ -8,11 +8,11 @@ import static BibliotecaFuncoes.FuncoesCliente.apresentarFilme;
 public class FuncoesBasicas {
 
     /**
-     * Contar o número de colunas
-     * @param caminho Caminho do ficheiro
-     * @param separador Caráter entre colunas
-     * @return Quantidade de colunas da primeira linha
-     * @throws FileNotFoundException Caso o ficheiro não seja encontrado
+     * Contar o número de colunas.
+     * @param caminho Caminho do ficheiro.
+     * @param separador Caráter entre colunas.
+     * @return Quantidade de colunas da primeira linha.
+     * @throws FileNotFoundException Caso o ficheiro não seja encontrado.
      */
     public static int contarColunasFicheiro(String caminho, String separador) throws FileNotFoundException {
         File ficheiro = new File(caminho);
@@ -29,11 +29,11 @@ public class FuncoesBasicas {
     }
 
     /**
-     * Passa o conteúdo do ficheiro selecionado para uma matriz de strings
-     * @param caminho Caminho do ficheiro para ser lido
-     * @param separador Caráter que separa as colunas
-     * @return Matriz com tudo do ficheiro (linhas e colunas)
-     * @throws FileNotFoundException Caso o ficheiro não seja encontrado
+     * Passa o conteúdo do ficheiro selecionado para uma matriz de strings.
+     * @param caminho Caminho do ficheiro para ser lido.
+     * @param separador Caráter que separa as colunas.
+     * @return Matriz com tudo do ficheiro (linhas e colunas).
+     * @throws FileNotFoundException Caso o ficheiro não seja encontrado.
      */
     public static String[][] ficheiroMatriz(String caminho, String separador) throws FileNotFoundException {
     //atividade em sala
@@ -63,10 +63,10 @@ public class FuncoesBasicas {
     }
 
     /**
-     * Contar número total de linha de um determinado ficheiro
-     * @param caminho caminho do ficheiro
-     * @return Total de linhas lidas
-     * @throws FileNotFoundException Caso o ficheiro não seja encontrado
+     * Contar número total de linha de um ficheiro escolhido.
+     * @param caminho Caminho do ficheiro.
+     * @return Total de linhas lidas.
+     * @throws FileNotFoundException Caso o ficheiro não seja encontrado.
      */
     public static int contarLinhasFicheiro(String caminho) throws FileNotFoundException {
         //atividade em aula
@@ -84,13 +84,11 @@ public class FuncoesBasicas {
     }
 
     /**
-     * Pesquisar os filmes do género que foi digitado
-     * @throws FileNotFoundException Caso o ficheiro não seja encontrado
+     * Pesquisa os filmes do género que foi digitado.
+     * @throws FileNotFoundException Caso o ficheiro não seja encontrado.
      */
     public static void pesquisarFilmes() throws FileNotFoundException {
-
         String[][] matriz = ficheiroMatriz("GrandeEcra/Files/GrandeEcra_Filmes.csv", ";");
-
         Scanner sc = new Scanner(System.in);
 
         System.out.println("Digite o género que quer pesquisar:");
@@ -124,8 +122,8 @@ public class FuncoesBasicas {
 
     /**
      * Converter a letra de uma fila no índice numérico.
-     * @param letra letra da fila.
-     * @return Fila de 0 a 11 ou -1 for inválido.
+     * @param letra Letra da fila.
+     * @return Fila de 0 a 11 ou inválido.
      */
     public static int indiceFila(String letra) {
         String[] letras = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"};
@@ -140,8 +138,8 @@ public class FuncoesBasicas {
 
     /**
      * Guardar uma matriz da sala separado por ponto e vírgula.
-     * @param caminho caminho do ficheiro
-     * @param matriz estado atual dos lugares
+     * @param caminho Caminho do ficheiro.
+     * @param matriz Estado atual dos lugares.
      * @throws FileNotFoundException Caso não seja possível escrever no ficheiro.
      */
     public static void guardarMatrizSala(String caminho, String[][] matriz) throws FileNotFoundException {
@@ -189,42 +187,58 @@ public class FuncoesBasicas {
      * Imprime o mapa da sala selecionada com filas e lugares (letras e números).
      *
      * @param nomeSala Nome da sala.
-     * @param matriz estados dos lugares.
+     * @param matriz Estados dos lugares.
      */
     public static void imprimirMapaSala(String nomeSala, String[][] matriz) {
-        String[] letras = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"};
+            String[] letras = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"};
 
-        System.out.println("\n  " + nomeSala);
-        System.out.println("      ECRA");
-        System.out.println("  ================");
+            System.out.println("\n  " + nomeSala);
 
-        if (matriz.length > 0 && matriz[0] != null) {
-            System.out.print("    ");
-            for (int j = 0; j < matriz[0].length; j++) {
-                System.out.print((j + 1) + " ");
-            }
-            System.out.println();
-        }
+            // números dos lugares
+            if (matriz.length > 0 && matriz[0] != null) {
+                System.out.print("    ");
+                for (int j = 0; j < matriz[0].length; j++) {
+                    int numeroLugar = j + 1;
 
-        for (int i = 0; i < matriz.length; i++) {
-            if (matriz[i] != null) {
-                System.out.print(letras[i] + "   ");
-                for (int j = 0; j < matriz[i].length; j++) {
-                    if (matriz[i][j].equals("1")) {
-                        System.out.print("X ");
+                    if (numeroLugar < 10) {
+                        System.out.print(" " + numeroLugar + " ");
                     } else {
-                        System.out.print("O ");
+                        System.out.print(numeroLugar + " ");
                     }
                 }
                 System.out.println();
             }
+
+            // linhas das filas
+            for (int i = 0; i < matriz.length; i++) {
+                if (matriz[i] != null) {
+                    System.out.print(letras[i] + "   ");
+                    for (int j = 0; j < matriz[i].length; j++) {
+                        String estado = "O";
+                        if (matriz[i][j].equals("1")) {
+                            estado = "X";
+                        }
+
+                        //espaços certo com o cabeçalho
+                        System.out.print(" " + estado + " ");
+                    }
+                    System.out.println();
+                }
+            }
         }
-    }
+
+
+    /**
+     * Lê e valida um número inteiro.
+     * @return Valor inteiro.
+     */
     public static int lerInteiro(Scanner input) {
         if (input.hasNextInt()) {
-            return input.nextInt();
+            int valor = input.nextInt();
+            input.nextLine();
+            return valor;
         }
-        input.next();
+        input.nextLine();
         return -1;
     }
 }
