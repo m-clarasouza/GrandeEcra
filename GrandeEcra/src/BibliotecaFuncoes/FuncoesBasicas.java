@@ -8,7 +8,7 @@ import static BibliotecaFuncoes.FuncoesCliente.apresentarFilme;
 public class FuncoesBasicas {
 
     /**
-     * Contar o número de colunas de um ficheiro, com base na primeira linha
+     * Contar o número de colunas
      * @param caminho Caminho do ficheiro
      * @param separador Caráter entre colunas
      * @return Quantidade de colunas da primeira linha
@@ -94,7 +94,7 @@ public class FuncoesBasicas {
         Scanner sc = new Scanner(System.in);
 
         System.out.println("Digite o género que quer pesquisar:");
-        String generoProcurado = sc.nextLine().trim();
+        String generoProcurado = sc.nextLine();
 
         boolean encontrado = false;
 
@@ -117,7 +117,7 @@ public class FuncoesBasicas {
             }
         }
 
-        if (!encontrado) {
+        if (encontrado==false) {
             System.out.println("Não foram encontrados filmes.");
         }
     }

@@ -9,7 +9,7 @@ import static BibliotecaFuncoes.FuncoesBasicas.*;
 public class FuncoesAdmin {
 
     /**
-     * Valida o username e a password introduzidos contra o ficheiro GrandeEcra_AdminLogin.csv.
+     * Valida o username e a password introduzidos
      *
      * @param input Scanner ligado à entrada do utilizador.
      * @return {@code true} se as credenciais forem válidas; {@code false} caso contrário.
@@ -40,7 +40,7 @@ public class FuncoesAdmin {
     }
 
     /**
-     * Apresenta um submenu com os 9 ficheiros do projeto e imprime o conteúdo do ficheiro escolhido.
+     * Apresenta um submenu com os 9 ficheiros
      *
      * @throws FileNotFoundException Caso o ficheiro selecionado não seja encontrado.
      */
@@ -99,7 +99,7 @@ public class FuncoesAdmin {
                 break;
         }
 
-        if (!caminho.equals("")) {
+        if (caminho.equals("") == false) {
             System.out.println("\n--- CONTEÚDO DO FICHEIRO ---");
             imprimirFicheiro(caminho);
         }
@@ -109,7 +109,7 @@ public class FuncoesAdmin {
     }
 
     /**
-     * Calcula e apresenta o total de bilhetes vendidos, a receita total e o valor médio por bilhete.
+     * Calcula e apresenta o total de bilhetes vendidos, receita total e  valor médio.
      *
      * @throws FileNotFoundException Caso o ficheiro não seja encontrado.
      */
@@ -206,7 +206,7 @@ public class FuncoesAdmin {
     /**
      * Pede o título do filme e apresenta o total de bilhetes vendidos e a receita.
      *
-     * @throws FileNotFoundException Caso o ficheiro de bilhetes não seja encontrado.
+     * @throws FileNotFoundException Caso o ficheiro não seja encontrado.
      */
     public static void receitaFilme() throws FileNotFoundException {
         Scanner sc = new Scanner(System.in);
@@ -253,9 +253,9 @@ public class FuncoesAdmin {
     }
 
     /**
-     * Apresenta os 3 filmes com maior receita por ordem decrescente, desempatando por título.
+     * Apresenta os 3 filmes com maior receita
      *
-     * @throws FileNotFoundException Caso o ficheiro de bilhetes não seja encontrado.
+     * @throws FileNotFoundException Caso o ficheiro não seja encontrado.
      */
     public static void topTresfilmesMaiorReceita() throws FileNotFoundException {
         String caminho = "GrandeEcra/Files/GrandeEcra_Bilhetes.csv";
@@ -344,9 +344,9 @@ public class FuncoesAdmin {
     }
 
     /**
-     * Repõe todos os lugares da sala escolhida para "0" após confirmação do administrador.
+     * Repõe todos os lugares da sala escolhida para 0
      *
-     * @throws FileNotFoundException Caso o ficheiro CSV da sala não seja encontrado.
+     * @throws FileNotFoundException Caso o ficheiro não seja encontrado.
      */
     public static void resetarSala() throws FileNotFoundException {
         Scanner sc = new Scanner(System.in);
@@ -413,9 +413,9 @@ public class FuncoesAdmin {
     }
 
     /**
-     * Imprime o ficheiro de Copyright.
+     * Imprime o ficheiro de Copyright
      *
-     * @throws FileNotFoundException Caso o ficheiro GrandeEcra_Copyright.txt não seja encontrado.
+     * @throws FileNotFoundException Caso o ficheiro não seja encontrado.
      */
     public static void saidaPrograma() throws FileNotFoundException {
         String caminho = "GrandeEcra/Files/GrandeEcra_Copyright.txt";

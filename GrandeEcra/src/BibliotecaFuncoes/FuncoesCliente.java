@@ -35,6 +35,7 @@ public class FuncoesCliente {
 
     /**
      * Lê e imprime o cartaz
+     *
      * @throws FileNotFoundException
      */
     public static void consultarCartaz() throws FileNotFoundException {
@@ -47,11 +48,12 @@ public class FuncoesCliente {
 
     /**
      * Detalhes principais de um filme
-     * @param titulo  titulo filme
-     * @param realizador nome do realizador
-     * @param ano lançamento
-     * @param duracao em minutos
-     * @param idadeMinima recomendada
+     *
+     * @param titulo        titulo filme
+     * @param realizador    nome do realizador
+     * @param ano           lançamento
+     * @param duracao       em minutos
+     * @param idadeMinima   recomendada
      * @param classificacao indicada
      */
     public static void apresentarFilme(String titulo, String realizador, String ano, String duracao, String idadeMinima, String classificacao) {
@@ -203,7 +205,8 @@ public class FuncoesCliente {
                 for (int b = 0; b < qtd; b++) {
                     boolean valido = false;
 
-                    while (!valido) {
+                    while (valido == false) {
+                        System.out.println("\nO - Disponível | X - Ocupado");
                         System.out.print("Fila (letra): ");
                         String filaLetra = sc.next();
                         System.out.print("Lugar (numero): ");
@@ -237,7 +240,7 @@ public class FuncoesCliente {
                     }
                 }
 
-                // Atualiza o ficheiro CSV da sala escolhida
+                // atualiza ficheiro
                 guardarMatrizSala(caminho, matriz);
 
                 System.out.println("\n***** RESERVA CONCLUIDA *****");
@@ -257,6 +260,7 @@ public class FuncoesCliente {
 
     /**
      * Filmes elegíveis segundo idade, critérios e apresenta os 3 com maior pontuação
+     *
      * @throws FileNotFoundException
      */
     public static void recomendarFilmes() throws FileNotFoundException {
@@ -272,7 +276,7 @@ public class FuncoesCliente {
         System.out.print("Genero preferido: ");
         String generoPreferido = sc.nextLine();
         System.out.print("Tempo disponivel (minutos): ");
-        int tempoDisponivel =lerInteiro(sc);
+        int tempoDisponivel = lerInteiro(sc);
         System.out.print("Ano minimo de lancamento: ");
         int anoMinimo = lerInteiro(sc);
 
