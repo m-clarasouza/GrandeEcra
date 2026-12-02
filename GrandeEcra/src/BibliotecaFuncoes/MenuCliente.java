@@ -3,7 +3,7 @@ package BibliotecaFuncoes;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
-import static BibliotecaFuncoes.FuncoesBasicas.pesquisarFilmes;
+import static BibliotecaFuncoes.FuncoesBasicas.*;
 import static BibliotecaFuncoes.FuncoesCliente.*;
 
 public class MenuCliente {
@@ -23,54 +23,49 @@ public class MenuCliente {
             System.out.println("6. Recomendar filmes");
             System.out.println("7. Quiz cinematografico");
             System.out.println("\n0. Voltar");
-
             System.out.println("\nOpção: ");
-            opcaoCliente=input.nextInt();
+            opcaoCliente=lerInteiro(input);
 
 
             switch (opcaoCliente){
 
                 case 1:
-                    System.out.println("Novo registro");
                     novoRegistro();
                     break;
 
                 case 2:
-                    System.out.println("Consultar cartaz cinematografico");
                     consultarCartaz();
                     break;
 
                 case 3:
-                    System.out.println(" Pesquisar Filmes");
                     pesquisarFilmes();
                     break;
 
                 case 4:
-                    System.out.println("Visualizar mapa de uma sala");
                     mapaSala();
                     break;
 
                 case 5:
-                    System.out.println("Reservar bilhetes");
                     reservarBilhetes();
                     break;
 
                 case 6:
-                    System.out.println("Recomendar filmes");
                     recomendarFilmes();
                     break;
 
                 case 7:
-                    System.out.println("Quiz cinematografico");
                     quiz();
                     break;
 
                 case 0:
-                    System.out.println("\nVoltar\n");
+                    System.out.println("\nVoltar ao menu inicial...\n");
                     break;
 
                 default:
                     System.out.println("\nOpção inválida: " + opcaoCliente + "\n");
+                    input.nextLine();
+                    enter();
+                    break;
             }
 
         }while (opcaoCliente!=0);

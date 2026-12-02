@@ -8,10 +8,44 @@ import static BibliotecaFuncoes.FuncoesBasicas.*;
 
 public class FuncoesAdmin {
 
+    /**
+     * Valida o username e a password introduzidos contra o ficheiro GrandeEcra_AdminLogin.csv.
+     *
+     * @param input Scanner ligado à entrada do utilizador.
+     * @return {@code true} se as credenciais forem válidas; {@code false} caso contrário.
+     * @throws FileNotFoundException Caso o ficheiro de autenticação não seja encontrado.
+     */
+    public static boolean validarLoginAdmin(Scanner input) throws FileNotFoundException {
+        String caminho = "GrandeEcra/Files/GrandeEcra_AdminLogin.csv";
+        System.out.print("Username: ");
+        String user = input.next();
+        System.out.print("Password: ");
+        String pass = input.next();
+
+        Scanner leitor = new Scanner(new File(caminho));
+        boolean autenticado = false;
+
+        while (leitor.hasNextLine()) {
+            String linha = leitor.nextLine();
+            String[] partes = linha.split(";");
+            if (partes.length >= 2) {
+                if (partes[0].equals(user) && partes[1].equals(pass)) {
+                    autenticado = true;
+                }
+            }
+        }
+
+        leitor.close();
+        return autenticado;
+    }
+
+    /**
+     * Apresenta um submenu com os 9 ficheiros do projeto e imprime o conteúdo do ficheiro escolhido.
+     *
+     * @throws FileNotFoundException Caso o ficheiro selecionado não seja encontrado.
+     */
     public static void consultarFicheiros() throws FileNotFoundException {
         Scanner sc = new Scanner(System.in);
-        int subMenu = sc.nextInt();
-        String caminho = "";
 
         System.out.println("\nSELECIONE O FICHEIRO QUE PRETENDE CONSULTAR");
         System.out.println("1. Bilhetes");
@@ -24,196 +58,368 @@ public class FuncoesAdmin {
         System.out.println("8. Login");
         System.out.println("9. Copyright");
         System.out.println("0. Voltar");
-        System.out.println("\nOpção: ");
+        System.out.print("\nOpção: ");
+
+        int subMenu = lerInteiro(sc);
+        String caminho = "";
 
         switch (subMenu) {
-
             case 1:
                 caminho = "GrandeEcra/Files/GrandeEcra_Bilhetes.csv";
                 break;
-
             case 2:
                 caminho = "GrandeEcra/Files/GrandeEcra_Cartaz.txt";
                 break;
-
             case 3:
                 caminho = "GrandeEcra/Files/GrandeEcra_Filmes.csv";
                 break;
-
             case 4:
                 caminho = "GrandeEcra/Files/GrandeEcra_Quiz.csv";
                 break;
-
             case 5:
                 caminho = "GrandeEcra/Files/Sala_Mar.csv";
                 break;
-
             case 6:
                 caminho = "GrandeEcra/Files/Sala_Sol.csv";
                 break;
-
             case 7:
                 caminho = "GrandeEcra/Files/Sala_Terra.csv";
                 break;
-
             case 8:
                 caminho = "GrandeEcra/Files/GrandeEcra_AdminLogin.csv";
                 break;
-
             case 9:
                 caminho = "GrandeEcra/Files/GrandeEcra_Copyright.txt";
                 break;
-
             case 0:
-                System.out.println("\nVoltar\n");
+                System.out.println("\nVoltar...\n");
                 break;
-
             default:
                 System.out.println("\nOpção inválida: " + subMenu + "\n");
-        }
-        File ficheiro = new File(caminho);
-        Scanner leitorFicheiro = new Scanner(ficheiro);
-
-        System.out.println("\n--- CONTEÚDO DO FICHEIRO ---");
-        while (leitorFicheiro.hasNextLine()) {
-            String linha = leitorFicheiro.nextLine();
-            System.out.println(linha);
+                break;
         }
 
-        leitorFicheiro.close();
+        if (!caminho.equals("")) {
+            System.out.println("\n--- CONTEÚDO DO FICHEIRO ---");
+            imprimirFicheiro(caminho);
+        }
 
+        sc.nextLine();
+        enter();
     }
-    public static void estatVendas() throws FileNotFoundException {
-        File file = new File("GrandeEcra/Files/GrandeEcra_Bilhetes.csv");
-        Scanner sc = new Scanner(file);
-        int totalVendido = 0;
-        double receitaTotal = 0;
-        double valorMedio = 0;
 
-        totalVendido = contarLinhasFicheiro("GrandeEcra/Files/GrandeEcra_Bilhetes.csv") - 1;
+    /**
+     * Calcula e apresenta o total de bilhetes vendidos, a receita total e o valor médio por bilhete.
+     *
+     * @throws FileNotFoundException Caso o ficheiro não seja encontrado.
+     */
+    public static void estatVendas() throws FileNotFoundException {
+        String caminho = "GrandeEcra/Files/GrandeEcra_Bilhetes.csv";
+        int totalVendido = contarLinhasFicheiro(caminho) - 1;
 
         if (totalVendido <= 0) {
             System.out.println("Total de bilhetes vendidos: 0");
-            System.out.println("Receita total: 0.00 €");
-            System.out.println("Valor medio por bilhete: 0.00 €");
+            System.out.println("Receita total: 0.00 EUR");
+            System.out.println("Valor medio por bilhete: 0.00 EUR");
         } else {
-            System.out.println("Total bilhetes: " + totalVendido);
+            File file = new File(caminho);
+            Scanner leitor = new Scanner(file);
+            double receitaTotal = 0.0;
+
+            leitor.nextLine();
+
+            while (leitor.hasNextLine()) {
+                String linhaAtual = leitor.nextLine();
+                String[] elementosLinha = linhaAtual.split(";");
+                if (elementosLinha.length >= 11) {
+                    receitaTotal += Double.parseDouble(elementosLinha[10]);
+                }
+            }
+            leitor.close();
+
+            double valorMedio = receitaTotal / totalVendido;
+
+            System.out.println("Total de bilhetes vendidos: " + totalVendido);
+            System.out.println("Receita total: " + receitaTotal + " EUR");
+            System.out.println("Valor medio por bilhete: " + valorMedio + " EUR");
+        }
+
+        enter();
+    }
+
+    /**
+     * Apresenta a quantidade de bilhetes vendidos e a receita total por sala.
+     *
+     * @throws FileNotFoundException Caso o ficheiro de bilhetes não seja encontrado.
+     */
+    public static void receitaSala() throws FileNotFoundException {
+        String caminho = "GrandeEcra/Files/GrandeEcra_Bilhetes.csv";
+        File file = new File(caminho);
+        Scanner sc = new Scanner(file);
+
+        int totalLinhas = contarLinhasFicheiro(caminho);
+        int bilhetesMar = 0;
+        int bilhetesSol = 0;
+        int bilhetesTerra = 0;
+
+        double receitaMar = 0.0;
+        double receitaSol = 0.0;
+        double receitaTerra = 0.0;
+
+        if (totalLinhas <= 1) {
+            System.out.println("Sala Mar: 0.00 €");
+            System.out.println("Sala Sol: 0.00 €");
+            System.out.println("Sala Terra: 0.00 €");
+        } else {
             sc.nextLine();
 
             while (sc.hasNextLine()) {
                 String linhaAtual = sc.nextLine();
-                String[] elementosLinha = linhaAtual.split(";");
+                String[] elementos = linhaAtual.split(";");
 
-                receitaTotal += Double.parseDouble(elementosLinha[10]);
+                if (elementos.length >= 11) {
+                    String sala = elementos[6];
+                    double valor = Double.parseDouble(elementos[10]);
+
+                    if (sala.equals("Mar")) {
+                        receitaMar += valor;
+                        bilhetesMar++;
+                    } else if (sala.equals("Sol")) {
+                        receitaSol += valor;
+                        bilhetesSol++;
+                    } else if (sala.equals("Terra")) {
+                        receitaTerra += valor;
+                        bilhetesTerra++;
+                    }
+                }
             }
-            System.out.println("Receita total de bilhetes: " + receitaTotal + "€");
-
-            valorMedio = receitaTotal / totalVendido;
-            System.out.println("Valor médio por bilhete: " + valorMedio + "€");
+            System.out.println("--- RECEITA POR SALA ---");
+            System.out.println("Sala Mar: " + receitaMar + " € (" + bilhetesMar + " bilhetes)");
+            System.out.println("Sala Sol: " + receitaSol + " € (" + bilhetesSol + " bilhetes)");
+            System.out.println("Sala Terra: " + receitaTerra + " € (" + bilhetesTerra + " bilhetes)");
         }
 
         sc.close();
+        enter();
     }
-    public static void receitaSala() throws FileNotFoundException {
-    String caminho = "GrandeEcra/Files/GrandeEcra_Bilhetes.csv";
-    File file = new File(caminho);
-    Scanner sc = new Scanner(file);
 
-    int totalLinhas = contarLinhasFicheiro(caminho);
-    //receita por sala
-    int bilhetesMar = 0;
-    int bilhetesSol = 0;
-    int bilhetesTerra = 0;
+    /**
+     * Pede o título do filme e apresenta o total de bilhetes vendidos e a receita.
+     *
+     * @throws FileNotFoundException Caso o ficheiro de bilhetes não seja encontrado.
+     */
+    public static void receitaFilme() throws FileNotFoundException {
+        Scanner sc = new Scanner(System.in);
+        String caminho = "GrandeEcra/Files/GrandeEcra_Bilhetes.csv";
+        File file = new File(caminho);
+        Scanner leitor = new Scanner(file);
 
-    //bilhetes vendidos por sala
-    double receitaMar = 0.0;
-    double receitaSol = 0.0;
-    double receitaTerra = 0.0;
-
-    if (totalLinhas<=1){
-        System.out.println("Sala Mar: 0.00 €");
-        System.out.println("Sala Sol: 0.00 €");
-        System.out.println("Sala Terra: 0.00 €");
-    } else {
-        sc.nextLine();//saltar cabeçalho
-
-        while (sc.hasNextLine()){
-            String linhaAtual = sc.nextLine();
-            String [] elementos = linhaAtual.split(";");
-
-            // indice 6 = nome da sala e indice 10 = valor do bilhete
-            String sala = elementos[6];
-            double valor = Double.parseDouble(elementos[10]);
-
-            // somar e incrementar o contador conforme a sala
-            if (sala.equals("Mar")){
-                receitaMar += valor;
-                bilhetesMar++;
-            } else if (sala.equals("Sol")) {
-                receitaSol +=valor;
-                bilhetesSol++;
-            } else if (sala.equals("Terra")) {
-                receitaTerra += valor;
-                bilhetesTerra++;
-            }
-        }
-        System.out.println("--- RECEITA POR SALA ---");
-        System.out.println("Sala Mar: " + receitaMar + " € (" + bilhetesMar + " bilhetes)");
-        System.out.println("Sala Sol: " + receitaSol + " € (" + bilhetesSol + " bilhetes)");
-        System.out.println("Sala Terra: " + receitaTerra + " € (" + bilhetesTerra + " bilhetes)");
-    }
-        sc.close();//fechar Scanner
-    }
-    public static void receitaFilme() throws  FileNotFoundException{
-    Scanner sc = new Scanner(System.in);
-    String caminho = "GrandeEcra/Files/GrandeEcra_Bilhetes.csv";
-    File file = new File(caminho);
-    Scanner leitor = new Scanner(file);
-
-        System.out.println("Digite o titulo do filme: ");
-        String tituloProcurado= sc.nextLine();
+        System.out.print("Digite o titulo do filme: ");
+        String tituloProcurado = sc.nextLine();
 
         int totalLinhas = contarLinhasFicheiro(caminho);
         int quantBilhetes = 0;
-        double receitaTotal= 0.0;
+        double receitaTotal = 0.0;
 
-        if (totalLinhas <=1 ){
+        if (totalLinhas <= 1) {
             System.out.println("Não exitem vendas para o filme: " + tituloProcurado);
-        }else {
+        } else {
             leitor.nextLine();
 
-            while (leitor.hasNextLine()){
+            while (leitor.hasNextLine()) {
                 String linhaAtual = leitor.nextLine();
                 String[] elementos = linhaAtual.split(";");
 
-                if (elementos.length >= 11){
+                if (elementos.length >= 11) {
                     String filmeLinha = elementos[5];
-                    if (filmeLinha.equals(tituloProcurado)){
+                    if (filmeLinha.equals(tituloProcurado)) {
                         quantBilhetes++;
                         receitaTotal += Double.parseDouble(elementos[10]);
                     }
                 }
             }
 
-            if (quantBilhetes==0){
+            if (quantBilhetes == 0) {
                 System.out.println("Não exitem vendas para o filme: " + tituloProcurado);
-            }else {
+            } else {
                 System.out.println("Filme: " + tituloProcurado);
                 System.out.println("Quantidade de bilhetes vendidos: " + quantBilhetes);
                 System.out.println("Receita total: " + receitaTotal + "€");
             }
         }
+
         leitor.close();
+        enter();
     }
 
-    public static void topTresfilmesMaiorReceita() {
+    /**
+     * Apresenta os 3 filmes com maior receita por ordem decrescente, desempatando por título.
+     *
+     * @throws FileNotFoundException Caso o ficheiro de bilhetes não seja encontrado.
+     */
+    public static void topTresfilmesMaiorReceita() throws FileNotFoundException {
+        String caminho = "GrandeEcra/Files/GrandeEcra_Bilhetes.csv";
+        int totalLinhas = contarLinhasFicheiro(caminho);
 
+        if (totalLinhas <= 1) {
+            System.out.println("Nao existem bilhetes vendidos no historico.");
+        } else {
+            String[] filmes = new String[totalLinhas];
+            int[] bilhetes = new int[totalLinhas];
+            double[] receitas = new double[totalLinhas];
+            int totalFilmesUnicos = 0;
+
+            File file = new File(caminho);
+            Scanner leitor = new Scanner(file);
+            leitor.nextLine();
+
+            while (leitor.hasNextLine()) {
+                String linha = leitor.nextLine();
+                String[] elementos = linha.split(";");
+
+                if (elementos.length >= 11) {
+                    String titulo = elementos[5];
+                    double valor = Double.parseDouble(elementos[10]);
+
+                    int indiceEncontrado = -1;
+                    for (int i = 0; i < totalFilmesUnicos; i++) {
+                        if (filmes[i].equals(titulo)) {
+                            indiceEncontrado = i;
+                        }
+                    }
+
+                    if (indiceEncontrado != -1) {
+                        bilhetes[indiceEncontrado]++;
+                        receitas[indiceEncontrado] += valor;
+                    } else {
+                        filmes[totalFilmesUnicos] = titulo;
+                        bilhetes[totalFilmesUnicos] = 1;
+                        receitas[totalFilmesUnicos] = valor;
+                        totalFilmesUnicos++;
+                    }
+                }
+            }
+            leitor.close();
+
+            for (int i = 0; i < totalFilmesUnicos - 1; i++) {
+                for (int j = i + 1; j < totalFilmesUnicos; j++) {
+                    boolean trocar = false;
+
+                    if (receitas[j] > receitas[i]) {
+                        trocar = true;
+                    } else if (receitas[j] == receitas[i]) {
+                        if (filmes[j].compareTo(filmes[i]) < 0) {
+                            trocar = true;
+                        }
+                    }
+
+                    if (trocar) {
+                        String tempF = filmes[i];
+                        filmes[i] = filmes[j];
+                        filmes[j] = tempF;
+
+                        int tempB = bilhetes[i];
+                        bilhetes[i] = bilhetes[j];
+                        bilhetes[j] = tempB;
+
+                        double tempR = receitas[i];
+                        receitas[i] = receitas[j];
+                        receitas[j] = tempR;
+                    }
+                }
+            }
+
+            int limite = 3;
+            if (totalFilmesUnicos < 3) {
+                limite = totalFilmesUnicos;
+            }
+
+            System.out.println("\nTOP 3 FILMES COM MAIOR RECEITA");
+            for (int i = 0; i < limite; i++) {
+                System.out.println((i + 1) + ". " + filmes[i] + " | " + bilhetes[i] + " bilhetes | " + receitas[i] + " EUR");
+            }
+        }
+
+        enter();
     }
 
-    public static void resetarSala() {
+    /**
+     * Repõe todos os lugares da sala escolhida para "0" após confirmação do administrador.
+     *
+     * @throws FileNotFoundException Caso o ficheiro CSV da sala não seja encontrado.
+     */
+    public static void resetarSala() throws FileNotFoundException {
+        Scanner sc = new Scanner(System.in);
 
+        System.out.println("1 - Mar | 2 - Terra | 3 - Sol");
+        System.out.print("Sala a resetar: ");
+        int opcao = lerInteiro(sc);
+
+        String nomeSala = "";
+        String caminho = "";
+        boolean salaValida = true;
+
+        switch (opcao) {
+            case 1:
+                nomeSala = "Mar";
+                caminho = "GrandeEcra/Files/Sala_Mar.csv";
+                break;
+            case 2:
+                nomeSala = "Terra";
+                caminho = "GrandeEcra/Files/Sala_Terra.csv";
+                break;
+            case 3:
+                nomeSala = "Sol";
+                caminho = "GrandeEcra/Files/Sala_Sol.csv";
+                break;
+            default:
+                System.out.println("Sala invalida.");
+                salaValida = false;
+                break;
+        }
+
+        if (salaValida) {
+            System.out.print("Confirma a reposicao da lotacao? (S/N): ");
+            String confirmacao = sc.next();
+
+            if (confirmacao.equalsIgnoreCase("S")) {
+                String[][] matriz = ficheiroMatriz(caminho, ";");
+                int lugaresLibertados = 0;
+                int totalLugares = 0;
+
+                for (int i = 0; i < matriz.length; i++) {
+                    if (matriz[i] != null) {
+                        for (int j = 0; j < matriz[i].length; j++) {
+                            totalLugares++;
+                            if (matriz[i][j].equals("1")) {
+                                lugaresLibertados++;
+                            }
+                            matriz[i][j] = "0";
+                        }
+                    }
+                }
+
+                guardarMatrizSala(caminho, matriz);
+
+                System.out.println(lugaresLibertados + " lugares libertados.");
+                System.out.println("Sala " + nomeSala + ": " + totalLugares + " lugares disponiveis de " + totalLugares + ".");
+            } else {
+                System.out.println("Operacao cancelada. O ficheiro nao foi alterado.");
+            }
+        }
+
+        sc.nextLine();
+        enter();
+    }
+
+    /**
+     * Imprime o ficheiro de Copyright.
+     *
+     * @throws FileNotFoundException Caso o ficheiro GrandeEcra_Copyright.txt não seja encontrado.
+     */
+    public static void saidaPrograma() throws FileNotFoundException {
+        String caminho = "GrandeEcra/Files/GrandeEcra_Copyright.txt";
+        imprimirFicheiro(caminho);
     }
 }
-
-
 
